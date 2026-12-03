@@ -184,12 +184,14 @@ mailflow apply --backfill     # labels only, historical mail
 mailflow cleanup              # enforce important > hidden > digest
 ```
 
-`apply --filters` recompiles the whole policy and reconciles every filter to
-it, creating/deleting only the differences, so edit the policy rather than
-individual Gmail filters. `--labels`/`--all` are not exposed because they
-delete every user label. Policy edits take effect without reinstalling; changes
-to `scripts/mailflow.py` require the host installer and are not part of normal
-filter work.
+Each compiled rule becomes two Gmail filters (process label + category label),
+so `mailflow plan` should show `live_filters` equal to twice `compiled_rules`;
+that is not duplication. `apply --filters` recompiles the whole policy and
+reconciles every filter to it, creating/deleting only the differences, so edit
+the policy rather than individual Gmail filters. `--labels`/`--all` are not
+exposed because they delete every user label. Policy edits take effect without
+reinstalling; changes to `scripts/mailflow.py` require the host installer and
+are not part of normal filter work.
 
 After applying, verify with `mailflow plan` and `mailctl gmail search` that the
 expected messages carry the new labels. The daily digest is deterministic and
