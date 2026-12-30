@@ -67,4 +67,12 @@
     "light": "One Light",
     "dark": "Ayu Dark",
   },
+  "context_servers": {
+    "browse": {
+      "command": "/Users/dbmrq/.local/bin/browse",
+      "args": [
+        "mcp"
+      ]
+    }
+  },
 }

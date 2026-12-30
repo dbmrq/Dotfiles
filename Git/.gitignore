@@ -14,3 +14,5 @@
 *.fdb_latexmk
 .texpadtmp
 .DS_Store
+
+.playwright-cli/

@@ -25,7 +25,26 @@ function _is_finder_script() {
     return 1
 }
 
-if [[ -z "$ZELLIJ" ]] && command -v zellij &>/dev/null && ! _is_finder_script; then
+# Skip autostart in shells that are not a real human terminal:
+# - stdin/stdout are not TTYs (pipes: agent tools, Codex shell snapshot, scripts)
+# - agent environment markers (OpenCode, Codex, Claude Code)
+# - no known terminal emulator identified us (Ghostty sets TERM_PROGRAM=ghostty
+#   and GHOSTTY_RESOURCES_DIR; agent-spawned shells have neither)
+# Without this, an agent spawning an interactive shell (e.g. Codex's snapshot
+# probe) sources this file and launches bare `zellij`, which on macOS (0.46+)
+# opens an empty native window and leaves an orphaned session behind.
+function _is_headless_or_agent_shell() {
+    [[ -t 0 && -t 1 ]] || return 0
+    [[ -n "$OPENCODE_TERMINAL$OPENCODE$AI_AGENT$CODEX_CI$CODEX_SANDBOX$CLAUDECODE" ]] && return 0
+    [[ -n "$GHOSTTY_RESOURCES_DIR" ]] && return 1
+    case "${TERM_PROGRAM:-}" in
+        ghostty|Apple_Terminal|iTerm.app|WezTerm|kitty|Alacritty|vscode) ;;
+        *) return 0 ;;
+    esac
+    return 1
+}
+
+if [[ -z "$ZELLIJ" ]] && command -v zellij &>/dev/null && ! _is_finder_script && ! _is_headless_or_agent_shell; then
     # Quick action mode: skip session logic, start fresh
     if [[ -f /tmp/nvim-open-file.txt ]]; then
         zellij

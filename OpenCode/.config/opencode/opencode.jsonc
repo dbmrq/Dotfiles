@@ -24,6 +24,18 @@
         "environment": {
           "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}"
         }
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/dbmrq/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/dbmrq",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       }
     }
   },
